@@ -1,0 +1,49 @@
+<!-- Tempelkan tepat setelah tag <body> di file index.html untuk GitHub -->
+<div id="sessionBanner" style="display:none;background:linear-gradient(90deg,#d97706,#f59e0b);color:#020617;text-align:center;padding:8px 14px;font-weight:700;font-size:13px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.4);">
+  ⏳ Sesi Akses Gratis MARITEST Aktif — Sisa Waktu: <span id="sessionCountdown">--:--:--</span> | Dibuat oleh Rafael Sukirno, CE
+</div>
+
+<div id="expireOverlay" style="display:none;position:fixed;inset:0;background:radial-gradient(circle at center,#0f172a,#020617);color:#f8fafc;z-index:99999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Segoe UI',system-ui,sans-serif;">
+  <div style="max-width:500px;background:#0f1b33;border:1px solid #1e335c;border-radius:16px;padding:36px 28px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+    <div style="font-size:44px;margin-bottom:10px;">🔒</div>
+    <h1 style="font-size:26px;color:#38bdf8;margin-bottom:10px;">Sesi Akses Gratis Telah Berakhir</h1>
+    <p style="color:#94a3b8;line-height:1.6;font-size:14px;margin-bottom:18px;">
+      Masa uji coba gratis <b>MARITEST</b> selama 48 jam telah selesai. Silakan hubungi admin untuk mendapatkan perpanjangan sesi atau akses batch berikutnya.
+    </p>
+    <div style="padding-top:14px;border-top:1px solid #1e335c;font-size:12px;color:#cbd5e1;">
+      Dibuat oleh: <strong style="color:#38bdf8;">Rafael Sukirno, CE</strong><br/>
+      Marine Engineering · Electrical · Electronics · Automation · Hydraulic &amp; Pneumatic
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Jika dibuka lokal dari laptop (file://), lewati pembatasan 48 jam
+    if (location.protocol === 'file:') return;
+
+    // Batas waktu 48 jam: Sabtu, 26 Des 2026 07:45 WIB (+07:00)
+    const EXPIRE_TIME = new Date('2026-12-26T07:45:00+07:00').getTime();
+    const banner = document.getElementById('sessionBanner');
+    const countdown = document.getElementById('sessionCountdown');
+    const overlay = document.getElementById('expireOverlay');
+
+    function checkSession() {
+      const diff = EXPIRE_TIME - Date.now();
+      if (diff <= 0) {
+        banner.style.display = 'none';
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        return;
+      }
+      banner.style.display = 'block';
+      const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      countdown.textContent = `${h} jam ${m} menit ${s} detik`;
+    }
+
+    checkSession();
+    setInterval(checkSession, 1000);
+  })();
+</script>
